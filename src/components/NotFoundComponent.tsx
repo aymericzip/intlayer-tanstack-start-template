@@ -1,44 +1,33 @@
+import type { FC } from 'react';
 import { useIntlayer } from 'react-intlayer';
-
+import { Header } from './layout/Header';
 import { LocalizedLink } from './localized-link';
 
-export function NotFoundComponent() {
-  const { backHome, lostMessage, subtitle, title } = useIntlayer('not-found');
+/** Localized 404 page. Its link goes back to the home page of the locale. */
+export const NotFoundComponent: FC = () => {
+  const { title, description, backHome } = useIntlayer('not-found');
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-linear-to-b from-slate-900 via-slate-800 to-slate-900 px-4 text-center">
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/4 left-1/4 h-64 w-64 animate-pulse rounded-full bg-blue-500/10 blur-3xl" />
-        <div className="absolute right-1/4 bottom-1/4 h-96 w-96 animate-pulse rounded-full bg-purple-500/10 blur-3xl" />
-      </div>
-
-      <div className="relative z-10 flex flex-col items-center gap-6">
-        <div className="relative">
-          <h1 className="font-bold text-[10rem] text-white leading-none tracking-tighter opacity-10 md:text-[14rem]">
-            404
+    <div className="flex min-h-screen flex-col">
+      {/* React moves them to `<head>`: a route that throws has no `head()` */}
+      <title>{title.value}</title>
+      <meta name="robots" content="noindex" />
+      <Header />
+      <main className="grid flex-1 place-items-center px-6 py-16 text-center">
+        <div>
+          <p className="font-mono text-xs text-neutral">404</p>
+          <h1 className="mt-4 text-4xl font-medium tracking-[-0.02em]">
+            {title}
           </h1>
-          <div className="absolute inset-0 flex items-center justify-center">
-            <span className="font-bold text-6xl text-white md:text-8xl">
-              404
-            </span>
-          </div>
+          <p className="mt-5 text-neutral">{description}</p>
+          <LocalizedLink
+            to="/"
+            className="mt-8 inline-flex h-11 items-center rounded-full bg-foreground px-5 text-sm font-medium text-background transition-opacity hover:opacity-85 active:scale-[0.98]"
+          >
+            {backHome}
+          </LocalizedLink>
         </div>
-
-        <h2 className="font-bold text-2xl text-white md:text-4xl">{title}</h2>
-
-        <p className="font-medium text-cyan-400 text-lg italic">
-          {lostMessage}
-        </p>
-
-        <p className="max-w-md text-slate-400 text-xl">{subtitle}</p>
-
-        <LocalizedLink
-          className="mt-4 rounded-xl bg-blue-600 px-8 py-4 font-semibold text-white transition-all duration-300 hover:scale-105 hover:shadow-blue-500/25 hover:shadow-lg"
-          to="/"
-        >
-          {backHome}
-        </LocalizedLink>
-      </div>
+      </main>
     </div>
   );
-}
+};
