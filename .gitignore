@@ -21,3 +21,6 @@ pnpm-lock.yaml
 bun.lock
 
 #
+
+# Static export, see scripts/exportStaticSite.mjs
+dist-static
